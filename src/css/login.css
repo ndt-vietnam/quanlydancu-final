@@ -1,0 +1,215 @@
+﻿/* ============================================================
+   login.css - Stylesheet rieng cho trang dang nhap
+   Vai tro : giao dien trang dang nhap (nen, logo, the dang nhap, form, nut, footer).
+   Phu thuoc: doc lap, khong dung chung style.css.
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  background: url('../media/background-login.png') center / cover no-repeat fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+
+
+.bg-icon {
+  position: absolute;
+  font-size: 40px;
+  opacity: 0.06;
+}
+
+.bg-icon:nth-child(1) {
+  top: 10%;
+  right: 8%;
+  font-size: 60px;
+}
+
+.bg-icon:nth-child(2) {
+  top: 55%;
+  right: 5%;
+  font-size: 50px;
+}
+
+.bg-icon:nth-child(3) {
+  bottom: 15%;
+  right: 15%;
+  font-size: 45px;
+}
+
+.bg-icon:nth-child(4) {
+  top: 20%;
+  left: 5%;
+}
+
+.bg-icon:nth-child(5) {
+  bottom: 20%;
+  left: 8%;
+  font-size: 55px;
+}
+
+/* ===== Logo ===== */
+.login-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.logo-circle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.logo-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Đổi thành 'contain' nếu logo bị cắt mất viền */
+}
+
+.login-logo .sys-title {
+  color: rgb(255, 238, 0);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+.login-logo .sys-label {
+  color: white;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+.login-logo .sys-name {
+  color: white;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+/* ===== Login Card: khung chứa form đăng nhập ===== */
+.login-card {
+  background: white;
+  border-radius: 12px;
+  padding: 40px 44px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  position: relative;
+  z-index: 1;
+}
+
+.login-card-title {
+  text-align: center;
+  color: #1a3a6b;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 26px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+/* Form group */
+.login-group {
+  margin-bottom: 18px;
+}
+
+.login-group label {
+  display: block;
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 7px;
+  font-weight: 500;
+}
+
+.login-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #d0d7de;
+  border-radius: 7px;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-input-wrap:focus-within {
+  border-color: #2563b0;
+  box-shadow: 0 0 0 3px rgba(37, 99, 176, 0.15);
+}
+
+.login-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  background: transparent;
+  color: #333;
+}
+
+
+/* Login button */
+.login-btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: #2563b0;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 26px;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s;
+  font-family: inherit;
+}
+
+.login-btn:hover {
+  background: #1a3a6b;
+}
+
+/* Footer info */
+.login-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.65);
+  position: relative;
+  z-index: 1;
+  line-height: 1.7;
+}
