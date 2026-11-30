@@ -132,9 +132,7 @@ final class Layout
                   <span class="user-caret" aria-hidden="true">▾</span>
                 </div>
                 <div class="user-dropdown" id="user-dropdown" hidden>
-                  <?php if (!$isAdmin): ?>
-                    <button type="button" class="user-dropdown-item" id="btn-open-change-pwd">Đổi mật khẩu</button>
-                  <?php endif; ?>
+                  <button type="button" class="user-dropdown-item" id="btn-open-change-pwd">Đổi mật khẩu</button>
                   <a href="<?= Format::e($logout) ?>" class="btn-logout">Đăng xuất</a>
                 </div>
               </div>
@@ -198,10 +196,10 @@ final class Layout
    */
   public static function finish(array $scripts = []): void
   {
-    if (Auth::is(Auth::ROLE_CAN_BO)) {
+    if (Auth::check()) {
       $apiChangePwd = Url::root() . 'api/auth.php?action=change_password';
       ?>
-      <!-- Modal đổi mật khẩu dùng chung cho cán bộ ấp (xử lý bởi js/account.js) -->
+      <!-- Modal đổi mật khẩu dùng chung cho tài khoản đang đăng nhập (xử lý bởi js/account.js) -->
       <div id="modal-change-pwd" class="modal-overlay" data-api="<?= Format::e($apiChangePwd) ?>" aria-hidden="true">
         <div class="modal-box" style="max-width:420px;">
           <div class="modal-header">

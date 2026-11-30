@@ -29,14 +29,16 @@ class AuthController extends ApiController
     }
 
     /**
-     * Chỉ cho phép tài khoản cán bộ ấp đã đăng nhập gọi các API của Controller này.
+     * Chỉ cho phép tài khoản đã đăng nhập (Cán bộ ấp hoặc Admin) gọi các API của Controller này.
      *
      * @return void
-     * @throws UnauthorizedException Khi chưa đăng nhập hoặc không phải vai trò cán bộ.
+     * @throws UnauthorizedException Khi chưa đăng nhập hoặc vai trò không hợp lệ.
      */
     protected function authorize(): void
     {
-        $this->requireRole(Auth::ROLE_CAN_BO, 'Chưa đăng nhập tài khoản cán bộ.');
+        if (!Auth::is(Auth::ROLE_CAN_BO) && !Auth::is(Auth::ROLE_ADMIN)) {
+            throw new UnauthorizedException('Chưa đăng nhập.');
+        }
     }
 
     /**
@@ -61,7 +63,7 @@ class AuthController extends ApiController
      */
     protected function changePassword(): array
     {
-        $b = $this->request->body();
+        $b = $this->request->json();
         $this->service->changePassword(
             (int)Auth::id(),
             (string)($b['old_password'] ?? ''),

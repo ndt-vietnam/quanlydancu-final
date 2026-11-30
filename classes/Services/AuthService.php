@@ -103,10 +103,10 @@ class AuthService
             throw new DomainException('Mật khẩu mới phải có ít nhất 3 ký tự.');
         }
 
-        // Chỉ cho phép đổi mật khẩu qua luồng này đối với tài khoản vai trò cán bộ
+        // Cho phép đổi mật khẩu cho cả tài khoản cán bộ ấp và tài khoản Admin đang đăng nhập
         $user = $this->users->findById($userId);
-        if (!$user || $user['role'] !== Auth::ROLE_CAN_BO) {
-            throw new DomainException('Không tìm thấy tài khoản cán bộ.');
+        if (!$user || !in_array($user['role'], [Auth::ROLE_CAN_BO, Auth::ROLE_ADMIN], true)) {
+            throw new DomainException('Không tìm thấy tài khoản.');
         }
 
         // Xác minh mật khẩu cũ (hỗ trợ cả bản thuần cũ và bản đã băm)

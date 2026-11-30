@@ -37,7 +37,9 @@ if ($type === 'admin_tonghop') {
     $byAp = $repo->byAp($nam);
     $sum  = $repo->summaryFromAps($byAp);
 
-    $headers = [ // Tiêu đề cột CSV (thứ tự khớp với mỗi dòng $rows) 'Tổng nhân khẩu', 'Thường trú', 'Tạm trú / Khai báo',
+    // Tiêu đề cột CSV (thứ tự khớp 10 cột với mỗi dòng $rows)
+    $headers = [
+        'Ấp', 'Số hộ', 'Tổng nhân khẩu', 'Thường trú', 'Tạm trú / Khai báo',
         "Nhân khẩu tăng ($nam)", "Nhân khẩu giảm ($nam)",
         'Tổng cơ sở KD', 'Cơ sở KD hoạt động', 'Cán bộ hoạt động',
     ];
